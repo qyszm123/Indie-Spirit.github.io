@@ -17,6 +17,7 @@
     --accent: #FFB74D;
     --accent-bright: #FFC98A;
     --accent-soft: rgba(255, 183, 77, 0.14);
+    --teal: #77C7BD;
     --radius: 18px;
     --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
             -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
@@ -42,6 +43,7 @@
   }
 
   a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
 
   /* ---------- 背景氛围 ---------- */
   .backdrop {
@@ -119,7 +121,7 @@
     color: var(--text-soft);
   }
   .nav__brand b { color: var(--accent); font-weight: 600; }
-  .nav__links { display: flex; gap: 30px; }
+  .nav__links { display: flex; gap: 28px; flex-wrap: wrap; }
   .nav__links a {
     font-size: 14px;
     color: var(--text-soft);
@@ -165,6 +167,12 @@
     margin-top: 14px;
     line-height: 1.25;
   }
+  .section-sub {
+    max-width: 640px;
+    margin-top: 18px;
+    color: var(--text-soft);
+    font-size: 16px;
+  }
 
   /* ---------- 首屏 Hero ---------- */
   .hero {
@@ -193,7 +201,7 @@
     flex-wrap: wrap;
     gap: 10px;
     justify-content: center;
-    margin-bottom: 40px;
+    margin-bottom: 44px;
   }
   .tag {
     font-size: 13px;
@@ -207,29 +215,55 @@
   }
   .tag:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+
   .btn-download {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 16px 40px;
+    padding: 16px 38px;
     font-size: 16px;
     font-weight: 600;
     letter-spacing: 0.06em;
-    color: var(--text);
-    background: transparent;
-    border: 1px solid var(--accent);
     border-radius: 999px;
     cursor: pointer;
-    transition: background 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
-  }
-  .btn-download:hover {
-    background: var(--accent);
-    color: #1A1206;
-    transform: translateY(-3px);
-    box-shadow: 0 14px 40px -8px rgba(255, 183, 77, 0.45);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
   }
   .btn-download svg { width: 18px; height: 18px; transition: transform 0.35s ease; }
   .btn-download:hover svg { transform: translateY(2px); }
+
+  .btn-download--primary {
+    color: #1A1206;
+    background: linear-gradient(180deg, #FFC98A 0%, #FFB74D 100%);
+    border: 1px solid #FFB74D;
+    box-shadow: 0 14px 40px -12px rgba(255, 183, 77, 0.55);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .btn-download--primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 55px -12px rgba(255, 183, 77, 0.7);
+  }
+
+  .btn-download--ghost {
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--line);
+  }
+  .btn-download--ghost:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 14px 40px -12px rgba(255, 183, 77, 0.55); }
+    50% { box-shadow: 0 14px 55px -6px rgba(255, 183, 77, 0.85); }
+  }
 
   .hero__scroll {
     position: absolute;
@@ -263,6 +297,92 @@
   }
   .about__body p + p { margin-top: 26px; }
   .about__body em { color: var(--accent); font-style: normal; }
+
+  /* ---------- 梦境副本 ---------- */
+  .dreams { padding: 70px 0 90px; }
+  .dream-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .dream-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .dream-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 183, 77, 0.4);
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.6);
+  }
+  .dream-card__media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0A0F1B;
+  }
+  .dream-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .dream-card:hover .dream-card__media img { transform: scale(1.06); }
+  .dream-card__body { padding: 26px 26px 28px; }
+  .dream-card__index {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+  }
+  .dream-card h3 { font-size: 20px; font-weight: 700; margin: 10px 0 12px; letter-spacing: 0.02em; }
+  .dream-card p { font-size: 15px; color: var(--text-soft); }
+
+  /* ---------- 截图画廊 ---------- */
+  .screenshots { padding: 70px 0 90px; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .shot {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .shot:hover {
+    transform: translateY(-6px);
+    border-color: rgba(119, 199, 189, 0.45);
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.6);
+  }
+  .shot img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .shot__caption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 34px 20px 16px;
+    font-size: 14px;
+    color: var(--text);
+    background: linear-gradient(transparent, rgba(5, 9, 17, 0.88));
+  }
+  .shot__caption span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
 
   /* ---------- 特色 ---------- */
   .features { padding: 70px 0 90px; }
@@ -308,12 +428,109 @@
   .card h3 { font-size: 19px; font-weight: 700; margin-bottom: 14px; letter-spacing: 0.02em; }
   .card p { font-size: 15px; color: var(--text-soft); }
 
+  /* ---------- 下载引导 ---------- */
+  .download { padding: 90px 0 110px; }
+  .download__panel {
+    position: relative;
+    max-width: 820px;
+    margin: 48px auto 0;
+    padding: clamp(32px, 6vw, 56px);
+    background: linear-gradient(180deg, #18223A 0%, #141C30 100%);
+    border: 1px solid rgba(255, 183, 77, 0.22);
+    border-radius: 24px;
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7);
+    text-align: center;
+  }
+  .download__version {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 183, 77, 0.3);
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  .download__title { font-size: clamp(22px, 3vw, 30px); font-weight: 700; }
+  .download__desc { margin-top: 14px; color: var(--text-soft); }
+  .download__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin: 34px 0 10px;
+  }
+  .download__meta {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    text-align: left;
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+  .download__meta h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  .download__meta ol { list-style: none; counter-reset: step; }
+  .download__meta ol li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 32px;
+    margin-top: 10px;
+  }
+  .download__meta ol li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 1px;
+    width: 20px; height: 20px;
+    display: grid; place-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #1A1206;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .download__meta ul { list-style: none; }
+  .download__meta ul li { margin-top: 10px; padding-left: 20px; position: relative; }
+  .download__meta ul li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.7em;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .download__more {
+    display: inline-block;
+    margin-top: 26px;
+    font-size: 14px;
+    color: var(--text-soft);
+    border-bottom: 1px solid var(--line);
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+  .download__more:hover { color: var(--accent); border-color: var(--accent); }
+
   /* ---------- 开发者的话 ---------- */
   .note-section { padding: 70px 0 110px; }
+  .note-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px;
+    align-items: stretch;
+    margin-top: 48px;
+  }
   .note {
     position: relative;
-    max-width: 780px;
-    margin: 48px auto 0;
     padding: 56px clamp(24px, 6vw, 64px) 46px;
     background: linear-gradient(180deg, #18223A 0%, #151D31 100%);
     border: 1px solid rgba(226, 232, 240, 0.1);
@@ -353,6 +570,38 @@
     letter-spacing: 0.06em;
   }
   .note__sign b { color: var(--accent); font-weight: 500; }
+  .donate {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    background: linear-gradient(180deg, #18223A 0%, #141C30 100%);
+    border: 1px solid rgba(255, 183, 77, 0.22);
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+  }
+  .donate__eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .donate h3 { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+  .donate__desc { margin: 10px 0 20px; font-size: 14px; color: var(--text-soft); }
+  .donate__qr {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .donate__payee { margin-top: 14px; font-size: 15px; color: var(--text); font-weight: 600; letter-spacing: 0.04em; }
 
   /* ---------- 页脚 ---------- */
   footer {
@@ -383,7 +632,10 @@
 
   /* ---------- 响应式 ---------- */
   @media (max-width: 860px) {
-    .features__grid { grid-template-columns: 1fr; }
+    .features__grid, .dream-grid { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr; }
+    .download__meta { grid-template-columns: 1fr; }
+    .note-layout { grid-template-columns: 1fr; }
     .nav__links { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -403,7 +655,10 @@
     <span class="nav__brand"><b>19</b> · 避难所</span>
     <nav class="nav__links">
       <a href="#about">关于</a>
+      <a href="#dreams">梦境副本</a>
+      <a href="#screenshots">截图</a>
       <a href="#features">特色</a>
+      <a href="#download">下载</a>
       <a href="#note">开发者的话</a>
     </nav>
   </header>
@@ -419,12 +674,20 @@
           <span class="tag">多意识体（DID）</span>
           <span class="tag">心理疗愈 · 剧情向</span>
         </div>
-        <a class="btn-download" href="#" id="downloadBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>
-          </svg>
-          下载游戏 (Windows)
-        </a>
+        <div class="hero__actions">
+          <a class="btn-download btn-download--primary" href="https://github.com/qyszm123/Indie-Spirit.github.io/releases/latest/download/MySanctuary-Setup.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>
+            </svg>
+            下载 Windows 安装版
+          </a>
+          <a class="btn-download btn-download--ghost" href="https://github.com/qyszm123/Indie-Spirit.github.io/releases/latest/download/MySanctuary.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>
+            </svg>
+            下载免安装便携版
+          </a>
+        </div>
       </div>
       <div class="hero__scroll">SCROLL</div>
     </section>
@@ -437,6 +700,79 @@
         <div class="about__body">
           <p>白天，你要在疗养院的病床上醒来，面对医生的查房、护士的巡视，以及外界无形的压力；夜晚，当病房熄灯，你将坠入属于你的『里世界』。</p>
           <p>这是一款以多重意识体（DID）视角展开的解谜游戏。你将扮演<em>林辰</em>，在不同的内部成员之间切换，解开内心创伤的具象化谜题，收集微光碎片，重建属于你们的避难所。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 梦境副本 -->
+    <section class="dreams" id="dreams">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Dream Levels</span>
+          <h2>三个梦境副本</h2>
+          <p class="section-sub">白天闭眼休息后，你可以在三个风格迥异的梦境之间选择。每一个，都是内心某段记忆的具象化。</p>
+        </div>
+        <div class="dream-grid">
+          <article class="dream-card reveal">
+            <div class="dream-card__media">
+              <img src="previews/05_mist_park.png" alt="迷雾游乐场" loading="lazy">
+            </div>
+            <div class="dream-card__body">
+              <span class="dream-card__index">01 · MIST PARK</span>
+              <h3>迷雾游乐场</h3>
+              <p>重力正常，四周被浓雾吞没。向前摸索，收集散落的光点，穿破迷雾。</p>
+            </div>
+          </article>
+
+          <article class="dream-card reveal">
+            <div class="dream-card__media">
+              <img src="previews/06_inverted_tower.png" alt="倒悬的钟楼" loading="lazy">
+            </div>
+            <div class="dream-card__body">
+              <span class="dream-card__index">02 · INVERTED TOWER</span>
+              <h3>倒悬的钟楼</h3>
+              <p>重力颠倒。按空格在天花板与地面之间切换，触碰中央的钟。</p>
+            </div>
+          </article>
+
+          <article class="dream-card reveal">
+            <div class="dream-card__media">
+              <img src="previews/07_silent_clinic.png" alt="无声的诊疗室" loading="lazy">
+            </div>
+            <div class="dream-card__body">
+              <span class="dream-card__index">03 · SILENT CLINIC</span>
+              <h3>无声的诊疗室</h3>
+              <p>纯白静默，躲开巡逻的黑色矩形，走到右下角的出口。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 截图画廊 -->
+    <section class="screenshots" id="screenshots">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Screenshots</span>
+          <h2>游戏画面</h2>
+        </div>
+        <div class="gallery">
+          <figure class="shot reveal">
+            <img src="previews/01_menu.png" alt="主菜单" loading="lazy">
+            <figcaption class="shot__caption"><span>MAIN MENU</span>主菜单</figcaption>
+          </figure>
+          <figure class="shot reveal">
+            <img src="previews/02_hospital_day1.png" alt="疗养院白天" loading="lazy">
+            <figcaption class="shot__caption"><span>DAYTIME</span>疗养院 · 302 病房</figcaption>
+          </figure>
+          <figure class="shot reveal">
+            <img src="previews/04_dream_select.png" alt="梦境选择" loading="lazy">
+            <figcaption class="shot__caption"><span>DREAM SELECT</span>梦境选择菜单</figcaption>
+          </figure>
+          <figure class="shot reveal">
+            <img src="previews/03_hospital_doctor.png" alt="医生查房对话" loading="lazy">
+            <figcaption class="shot__caption"><span>DIALOGUE</span>查房对话</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -483,6 +819,56 @@
       </div>
     </section>
 
+    <!-- 下载引导 -->
+    <section class="download" id="download">
+      <div class="wrap">
+        <div class="reveal" style="text-align:center">
+          <span class="eyebrow">Download</span>
+          <h2>下载游戏</h2>
+        </div>
+        <div class="download__panel reveal">
+          <span class="download__version">v0.1.0 · WINDOWS x64</span>
+          <h3 class="download__title">免费下载，离线可玩</h3>
+          <p class="download__desc">游戏完全免费，无内购、无联网要求。下载后即可开始一段平静的旅程。</p>
+          <div class="download__actions">
+            <a class="btn-download btn-download--primary" href="https://github.com/qyszm123/Indie-Spirit.github.io/releases/latest/download/MySanctuary-Setup.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>
+              </svg>
+              安装版（推荐）
+            </a>
+            <a class="btn-download btn-download--ghost" href="https://github.com/qyszm123/Indie-Spirit.github.io/releases/latest/download/MySanctuary.exe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>
+              </svg>
+              免安装便携版
+            </a>
+          </div>
+
+          <div class="download__meta">
+            <div>
+              <h4>安装步骤</h4>
+              <ol>
+                <li>下载安装版安装包</li>
+                <li>运行 Setup.exe，按提示安装</li>
+                <li>可勾选创建桌面快捷方式</li>
+              </ol>
+            </div>
+            <div>
+              <h4>系统要求</h4>
+              <ul>
+                <li>Windows 10 / 11（64 位）</li>
+                <li>无需额外运行库，解压即玩</li>
+                <li>分辨率 1280 × 720</li>
+              </ul>
+            </div>
+          </div>
+
+          <a class="download__more" href="https://github.com/qyszm123/Indie-Spirit.github.io/releases/latest">查看全部版本与更新日志 ›</a>
+        </div>
+      </div>
+    </section>
+
     <!-- 开发者的话 -->
     <section class="note-section" id="note">
       <div class="wrap">
@@ -490,9 +876,18 @@
           <span class="eyebrow">Developer's Note</span>
           <h2>开发者的话</h2>
         </div>
-        <div class="note reveal">
-          <p class="note__quote">制作这款游戏的时候，我正在经历一段艰难的时光。医院的白墙、无数个失眠的夜晚……是这些虚构的角色陪我熬了过来。如果这个游戏能给你带来一点点平静，那它就有意义。</p>
-          <p class="note__sign">—— <b>19号避难所</b> 制作组</p>
+        <div class="note-layout">
+          <div class="note reveal">
+            <p class="note__quote">制作这款游戏的时候，我正在经历一段艰难的时光。医院的白墙、无数个失眠的夜晚……是这些虚构的角色陪我熬了过来。如果这个游戏能给你带来一点点平静，那它就有意义。</p>
+            <p class="note__sign">—— <b>19号避难所</b> 制作组</p>
+          </div>
+          <aside class="donate reveal">
+            <span class="donate__eyebrow">Support</span>
+            <h3>打赏作者</h3>
+            <p class="donate__desc">如果这款游戏曾给你带来一点平静，欢迎扫码支持。</p>
+            <img class="donate__qr" src="cdd87ca2833db9f72009833146b12420.jpg" alt="收款码">
+            <p class="donate__payee">收款：千叶是只猫</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -502,7 +897,7 @@
     <span>Copyright © 2026 19号避难所 · 本游戏为情感向独立作品。</span>
     <div class="footer__links">
       <a href="mailto:3960292328@qq.com">联系我们</a>
-      <a href="#" id="supportLink">打赏支持</a>
+      <a href="#note">打赏支持</a>
     </div>
   </footer>
 
@@ -524,16 +919,6 @@
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
   revealEls.forEach(el => io.observe(el));
-
-  // 下载按钮 / 打赏占位提示（可替换为真实下载链接）
-  document.getElementById('downloadBtn').addEventListener('click', (e) => {
-    e.preventDefault();
-    alert('下载链接即将上线，敬请期待。');
-  });
-  document.getElementById('supportLink').addEventListener('click', (e) => {
-    e.preventDefault();
-    alert('感谢你的支持！打赏通道即将开启。');
-  });
 </script>
 </body>
 </html>
